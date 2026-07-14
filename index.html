@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TK Muhammadiyah — Belajar, Bermain, dan Tumbuh Bersama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFFCF4;
+    --cream-deep:#FFF6E4;
+    --sky:#BFE6F7;
+    --sky-deep:#5FBEE3;
+    --mint:#CBEFD9;
+    --mint-deep:#6FCB98;
+    --sun:#FFE9A6;
+    --sun-deep:#FFC53D;
+    --orange:#FFC79A;
+    --orange-deep:#FF9552;
+    --ink:#2B3A4A;
+    --ink-soft:#5C6C79;
+    --white:#FFFFFF;
+    --radius-lg:32px;
+    --radius-md:20px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Nunito', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Baloo 2', sans-serif; font-weight:700; line-height:1.2;}
+  a{text-decoration:none; color:inherit;}
+  ul{list-style:none;}
+  img,svg{display:block; max-width:100%;}
+  .container{max-width:1140px; margin:0 auto; padding:0 24px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Baloo 2',sans-serif; font-weight:600; font-size:14px;
+    letter-spacing:.02em; color:var(--orange-deep);
+    background:var(--white); border:2px solid var(--orange);
+    padding:6px 16px; border-radius:999px; margin-bottom:18px;
+  }
+  .section-title{font-size:clamp(28px,4vw,42px); margin-bottom:14px;}
+  .section-sub{color:var(--ink-soft); font-size:17px; max-width:640px;}
+  .section{position:relative; padding:96px 0 40px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'Baloo 2',sans-serif; font-weight:700; font-size:16px;
+    padding:14px 30px; border-radius:999px; cursor:pointer;
+    border:none; transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover{transform:translateY(-3px);}
+  .btn-primary{background:var(--orange-deep); color:var(--white); box-shadow:0 8px 20px rgba(255,149,82,.4);}
+  .btn-secondary{background:var(--white); color:var(--ink); border:2px solid var(--sky-deep);}
+
+  /* ===== Cloud divider ===== */
+  .cloud-divider{width:100%; line-height:0; margin-top:-2px;}
+  .cloud-divider svg{width:100%; height:auto; display:block;}
+
+  /* ===== Header ===== */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(255,252,244,.9); backdrop-filter:blur(8px);
+    border-bottom:2px dashed var(--sky-deep);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:16px 24px;}
+  .logo{display:flex; align-items:center; gap:10px; font-family:'Baloo 2',sans-serif; font-weight:800; font-size:20px;}
+  .logo-badge{
+    width:44px; height:44px; border-radius:50%;
+    background:linear-gradient(135deg,var(--sky-deep),var(--mint-deep));
+    display:flex; align-items:center; justify-content:center; color:white; font-size:20px;
+  }
+  .nav-links{display:flex; gap:28px; font-weight:700; font-family:'Baloo 2',sans-serif; font-size:15px;}
+  .nav-links a{padding:6px 4px; border-bottom:3px solid transparent; transition:border-color .2s;}
+  .nav-links a:hover{border-color:var(--orange-deep);}
+  .nav-cta{display:none;}
+  .menu-btn{display:none; background:none; border:none; font-size:26px; cursor:pointer; color:var(--ink);}
+  @media(max-width:860px){
+    .nav-links{position:absolute; top:100%; left:0; right:0; background:var(--white); flex-direction:column; gap:0; padding:10px 0; box-shadow:0 12px 24px rgba(0,0,0,.08); display:none;}
+    .nav-links.open{display:flex;}
+    .nav-links a{padding:14px 24px; width:100%; display:block;}
+    .menu-btn{display:block;}
+  }
+
+  /* ===== Hero ===== */
+  .hero{position:relative; padding:70px 0 0; overflow:hidden;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center;}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr; text-align:center;} .hero-eyebrow-wrap{justify-content:center;}}
+  .hero h1{font-size:clamp(34px,5.4vw,58px); color:var(--ink);}
+  .hero h1 span{color:var(--orange-deep);}
+  .hero p{margin-top:18px; font-size:18px; color:var(--ink-soft); max-width:480px;}
+  @media(max-width:900px){.hero p{margin-left:auto; margin-right:auto;}}
+  .hero-cta{display:flex; gap:16px; margin-top:32px; flex-wrap:wrap;}
+  @media(max-width:900px){.hero-cta{justify-content:center;}}
+  .hero-art{position:relative; height:420px;}
+  .cloud{position:absolute; opacity:.9;}
+  .float{animation:float 5s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);}}
+  @media (prefers-reduced-motion: reduce){ .float{animation:none;} }
+
+  /* stat strip */
+  .stat-strip{display:flex; gap:36px; margin-top:44px; flex-wrap:wrap;}
+  @media(max-width:900px){.stat-strip{justify-content:center;}}
+  .stat b{display:block; font-family:'Baloo 2',sans-serif; font-size:26px; color:var(--sky-deep);}
+  .stat span{font-size:13px; color:var(--ink-soft); font-weight:700;}
+
+  /* ===== Path motif (signature element) ===== */
+  .journey{position:relative;}
+  .journey-path{
+    position:absolute; left:28px; top:0; bottom:0; width:4px;
+    background:repeating-linear-gradient(to bottom, var(--sky-deep) 0 10px, transparent 10px 20px);
+    display:none;
+  }
+  @media(min-width:900px){ .journey-path{display:block;} }
+  .step-marker{
+    position:absolute; left:12px; width:36px; height:36px; border-radius:50%;
+    background:var(--white); border:3px solid var(--orange-deep); display:none;
+    align-items:center; justify-content:center; font-family:'Baloo 2'; font-weight:800; color:var(--orange-deep); font-size:14px;
+  }
+  @media(min-width:900px){ .step-marker{display:flex;} }
+
+  /* ===== Visi Misi ===== */
+  .vm-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:36px;}
+  @media(max-width:800px){.vm-grid{grid-template-columns:1fr;}}
+  .vm-card{
+    background:var(--white); border-radius:var(--radius-lg); padding:34px;
+    border:3px solid var(--mint-deep); position:relative;
+  }
+  .vm-card.misi{border-color:var(--sky-deep);}
+  .vm-card h3{font-size:22px; margin-bottom:14px; display:flex; align-items:center; gap:10px;}
+  .vm-card ul li{position:relative; padding-left:26px; margin-bottom:12px; color:var(--ink-soft);}
+  .vm-card ul li:before{content:"🌱"; position:absolute; left:0; top:0;}
+
+  /* ===== Program ===== */
+  .program-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:36px;}
+  @media(max-width:800px){.program-grid{grid-template-columns:1fr;}}
+  .program-card{
+    border-radius:var(--radius-lg); padding:32px; color:var(--ink);
+    position:relative; overflow:hidden;
+  }
+  .program-card.a{background:linear-gradient(160deg,var(--sun) 0%, var(--cream) 70%); border:3px solid var(--sun-deep);}
+  .program-card.b{background:linear-gradient(160deg,var(--orange) 0%, var(--cream) 70%); border:3px solid var(--orange-deep);}
+  .program-card .age{
+    display:inline-block; font-family:'Baloo 2'; font-weight:800; font-size:13px;
+    background:var(--white); padding:4px 14px; border-radius:999px; margin-bottom:12px;
+  }
+  .program-card h3{font-size:26px; margin-bottom:10px;}
+  .program-card ul{margin-top:16px;}
+  .program-card ul li{padding-left:24px; position:relative; margin-bottom:10px; font-size:15px; color:var(--ink-soft);}
+  .program-card ul li:before{content:"✿"; position:absolute; left:0; color:var(--orange-deep); font-weight:700;}
+
+  /* ===== Fasilitas ===== */
+  .fac-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px; margin-top:36px;}
+  @media(max-width:800px){.fac-grid{grid-template-columns:1fr;}}
+  .fac-col h4{font-family:'Baloo 2'; font-size:19px; margin-bottom:16px; color:var(--sky-deep);}
+  .fac-col.outdoor h4{color:var(--mint-deep);}
+  .fac-item{
+    display:flex; align-items:flex-start; gap:14px; background:var(--white);
+    border-radius:var(--radius-md); padding:16px 18px; margin-bottom:12px;
+    box-shadow:0 6px 16px rgba(43,58,74,.06);
+  }
+  .fac-icon{
+    width:42px; height:42px; border-radius:50%; flex:0 0 42px;
+    display:flex; align-items:center; justify-content:center; font-size:20px;
+    background:var(--sky);
+  }
+  .fac-col.outdoor .fac-icon{background:var(--mint);}
+  .fac-item p{font-weight:700; font-size:15px; margin:0;}
+  .fac-item span{font-weight:400; font-size:13px; color:var(--ink-soft); display:block;}
+
+  /* ===== Keunggulan ===== */
+  .adv-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:36px;}
+  @media(max-width:900px){.adv-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.adv-grid{grid-template-columns:1fr;}}
+  .adv-card{
+    background:var(--white); border-radius:26px 26px 26px 6px; padding:26px;
+    border:3px solid var(--sky); transition:transform .2s, border-color .2s;
+  }
+  .adv-card:nth-child(2n){border-radius:26px 26px 6px 26px; border-color:var(--sun-deep);}
+  .adv-card:nth-child(3n){border-color:var(--mint-deep);}
+  .adv-card:hover{transform:translateY(-6px);}
+  .adv-icon{font-size:28px; margin-bottom:12px;}
+  .adv-card h4{font-family:'Baloo 2'; font-size:17px; margin-bottom:8px;}
+  .adv-card p{font-size:14px; color:var(--ink-soft);}
+
+  /* ===== Guru ===== */
+  .team-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:36px;}
+  @media(max-width:900px){.team-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:520px){.team-grid{grid-template-columns:1fr;}}
+  .team-card{background:var(--white); border-radius:var(--radius-md); padding:22px; text-align:center; box-shadow:0 6px 18px rgba(43,58,74,.07);}
+  .avatar{
+    width:76px; height:76px; border-radius:50%; margin:0 auto 14px;
+    display:flex; align-items:center; justify-content:center; font-size:32px;
+  }
+  .team-card h4{font-family:'Baloo 2'; font-size:16px; margin-bottom:4px;}
+  .team-card span{font-size:13px; color:var(--ink-soft); font-weight:700;}
+  .team-note{margin-top:28px; background:var(--mint); border-radius:var(--radius-md); padding:20px 24px; font-size:14px; color:var(--ink);}
+
+  /* ===== Pendaftaran ===== */
+  .reg-wrap{display:grid; grid-template-columns:.9fr 1.1fr; gap:36px; margin-top:36px; align-items:start;}
+  @media(max-width:900px){.reg-wrap{grid-template-columns:1fr;}}
+  .reg-info{background:var(--sky); border-radius:var(--radius-lg); padding:32px; position:relative; overflow:hidden;}
+  .reg-info h3{font-size:22px; margin-bottom:14px;}
+  .reg-info p{font-size:14px; color:var(--ink); margin-bottom:20px;}
+  .reg-info-item{display:flex; gap:12px; align-items:flex-start; margin-bottom:16px;}
+  .reg-info-item .ic{font-size:20px;}
+  .reg-info-item b{display:block; font-family:'Baloo 2'; font-size:14px;}
+  .reg-info-item span{font-size:13px; color:var(--ink-soft);}
+  .reg-form{background:var(--white); border-radius:var(--radius-lg); padding:32px; border:3px solid var(--orange);}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media(max-width:560px){.form-row{grid-template-columns:1fr;}}
+  .field{margin-bottom:18px;}
+  .field label{display:block; font-weight:700; font-size:14px; margin-bottom:6px;}
+  .field input, .field select, .field textarea{
+    width:100%; padding:12px 14px; border-radius:12px; border:2px solid #E3E9EE;
+    font-family:'Nunito',sans-serif; font-size:15px; background:var(--cream-deep);
+    transition:border-color .2s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{outline:none; border-color:var(--sky-deep);}
+  .form-success{display:none; background:var(--mint); border-radius:14px; padding:16px 18px; margin-top:6px; font-weight:700; font-size:14px; align-items:center; gap:10px;}
+  .form-success.show{display:flex;}
+
+  /* ===== Footer ===== */
+  footer{background:var(--ink); color:#DCE6EC; padding:50px 0 24px; margin-top:60px; position:relative;}
+  .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:32px;}
+  @media(max-width:700px){.foot-grid{grid-template-columns:1fr;}}
+  footer h4{font-family:'Baloo 2'; font-size:16px; margin-bottom:14px; color:white;}
+  footer p, footer li{font-size:14px; color:#B7C6D1; margin-bottom:8px;}
+  .foot-bottom{text-align:center; margin-top:36px; padding-top:20px; border-top:1px solid #3E4E5C; font-size:13px; color:#8FA0AC;}
+
+  ::selection{background:var(--sun); color:var(--ink);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav container">
+    <div class="logo">
+      <span class="logo-badge">☾</span>
+      <span>TK Muhammadiyah</span>
+    </div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#beranda">Beranda</a>
+      <a href="#visi-misi">Visi &amp; Misi</a>
+      <a href="#program">Program</a>
+      <a href="#fasilitas">Fasilitas</a>
+      <a href="#keunggulan">Keunggulan</a>
+      <a href="#guru">Guru</a>
+      <a href="#pendaftaran">Pendaftaran</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="beranda">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-eyebrow-wrap">
+        <span class="eyebrow">🕌 Pendidikan Anak Usia Dini Islami</span>
+      </div>
+      <h1>Belajar, Bermain,<br>dan <span>Tumbuh Bersama</span></h1>
+      <p>TK Muhammadiyah menghadirkan lingkungan belajar yang hangat, ceria, dan islami — tempat ananda tumbuh dengan iman, akhlak, dan rasa ingin tahu yang besar.</p>
+      <div class="hero-cta">
+        <a href="#pendaftaran" class="btn btn-primary">📝 Daftar Sekarang</a>
+        <a href="#program" class="btn btn-secondary">🌈 Lihat Program</a>
+      </div>
+      <div class="stat-strip">
+        <div class="stat"><b>2</b><span>Kelompok Belajar</span></div>
+        <div class="stat"><b>1:8</b><span>Rasio Guru &amp; Anak</span></div>
+        <div class="stat"><b>100%</b><span>Kurikulum Islami</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 480 420" style="width:100%;height:100%;">
+        <!-- sky arc -->
+        <circle cx="380" cy="70" r="46" fill="var(--sun)"/>
+        <!-- rainbow -->
+        <g fill="none" stroke-linecap="round">
+          <path d="M40 280 A160 160 0 0 1 360 280" stroke="var(--orange-deep)" stroke-width="10"/>
+          <path d="M58 280 A142 142 0 0 1 342 280" stroke="var(--sun-deep)" stroke-width="10"/>
+          <path d="M76 280 A124 124 0 0 1 324 280" stroke="var(--mint-deep)" stroke-width="10"/>
+          <path d="M94 280 A106 106 0 0 1 306 280" stroke="var(--sky-deep)" stroke-width="10"/>
+        </g>
+        <!-- clouds -->
+        <g class="float">
+          <ellipse cx="90" cy="60" rx="34" ry="20" fill="white"/>
+          <ellipse cx="118" cy="52" rx="24" ry="17" fill="white"/>
+          <ellipse cx="62" cy="52" rx="20" ry="14" fill="white"/>
+        </g>
+        <g class="float" style="animation-delay:1.4s;">
+          <ellipse cx="410" cy="180" rx="30" ry="17" fill="white"/>
+          <ellipse cx="434" cy="174" rx="20" ry="13" fill="white"/>
+        </g>
+        <!-- ground -->
+        <path d="M0 340 Q240 300 480 340 L480 420 L0 420 Z" fill="var(--mint)"/>
+        <!-- tree -->
+        <rect x="52" y="300" width="12" height="46" rx="4" fill="#B08655"/>
+        <circle cx="58" cy="288" r="30" fill="var(--mint-deep)"/>
+        <circle cx="36" cy="304" r="20" fill="var(--mint-deep)"/>
+        <circle cx="80" cy="304" r="20" fill="var(--mint-deep)"/>
+        <!-- flowers -->
+        <g transform="translate(400,330)">
+          <circle cx="0" cy="-6" r="7" fill="var(--orange-deep)"/>
+          <circle cx="-8" cy="0" r="7" fill="var(--sun-deep)"/>
+          <circle cx="8" cy="0" r="7" fill="var(--sun-deep)"/>
+          <circle cx="0" cy="6" r="7" fill="var(--orange-deep)"/>
+          <circle cx="0" cy="0" r="6" fill="var(--sky-deep)"/>
+          <rect x="-2" y="6" width="4" height="20" fill="var(--mint-deep)"/>
+        </g>
+        <!-- children -->
+        <g transform="translate(190,330)">
+          <circle cx="0" cy="-46" r="16" fill="#F4C29B"/>
+          <path d="M0 -30 Q-18 -20 -16 10 L16 10 Q18 -20 0 -30 Z" fill="var(--sky-deep)"/>
+          <rect x="-16" y="10" width="10" height="26" rx="4" fill="#2B3A4A"/>
+          <rect x="6" y="10" width="10" height="26" rx="4" fill="#2B3A4A"/>
+          <circle cx="0" cy="-50" r="4" fill="#5B3A29"/>
+        </g>
+        <g transform="translate(260,336) scale(0.9)">
+          <circle cx="0" cy="-46" r="16" fill="#E8AE7C"/>
+          <path d="M0 -30 Q-18 -20 -16 10 L16 10 Q18 -20 0 -30 Z" fill="var(--orange-deep)"/>
+          <rect x="-16" y="10" width="10" height="26" rx="4" fill="#2B3A4A"/>
+          <rect x="6" y="10" width="10" height="26" rx="4" fill="#2B3A4A"/>
+          <path d="M-16 -50 Q0 -66 16 -50 Q0 -58 -16 -50 Z" fill="#3C2A1E"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="cloud-divider">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,64 C240,10 480,90 720,50 C960,10 1200,80 1440,40 L1440,90 L0,90 Z" fill="var(--white)"/></svg>
+  </div>
+</section>
+
+<div class="journey" style="background:var(--white);">
+<div class="journey-path"></div>
+
+<!-- ===== VISI MISI ===== -->
+<section class="section" id="visi-misi">
+  <span class="step-marker" style="top:60px;">1</span>
+  <div class="container" style="padding-left:0;">
+    <div style="padding-left:min(64px, 0px);">
+    <span class="eyebrow">🎯 Arah Kami</span>
+    <h2 class="section-title">Visi &amp; Misi</h2>
+    <p class="section-sub">Landasan yang membimbing setiap langkah pembelajaran di TK Muhammadiyah, agar tumbuh kembang ananda selaras antara ilmu dan iman.</p>
+    <div class="vm-grid">
+      <div class="vm-card">
+        <h3>🌟 Visi</h3>
+        <p style="color:var(--ink-soft);">Menjadi taman kanak-kanak islami pilihan keluarga yang membentuk anak berakhlak mulia, cerdas, kreatif, mandiri, dan cinta belajar sejak usia dini.</p>
+      </div>
+      <div class="vm-card misi">
+        <h3>🧭 Misi</h3>
+        <ul>
+          <li>Menanamkan nilai-nilai akidah, akhlak, dan ibadah sesuai tuntunan Islam sejak dini.</li>
+          <li>Mengembangkan potensi anak melalui kegiatan belajar sambil bermain yang menyenangkan.</li>
+          <li>Membangun kemandirian, rasa percaya diri, dan keterampilan sosial anak.</li>
+          <li>Menghadirkan lingkungan belajar yang aman, sehat, dan penuh kasih sayang.</li>
+          <li>Menjalin kerja sama erat antara guru, orang tua, dan masyarakat.</li>
+        </ul>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROGRAM ===== -->
+<section class="section" id="program">
+  <span class="step-marker" style="top:60px;">2</span>
+  <div class="container">
+    <span class="eyebrow">📚 Kurikulum</span>
+    <h2 class="section-title">Program Pembelajaran</h2>
+    <p class="section-sub">Kurikulum disusun berjenjang mengikuti tahap perkembangan anak, memadukan Kurikulum Merdeka dengan muatan nilai-nilai islami.</p>
+    <div class="program-grid">
+      <div class="program-card a">
+        <span class="age">Usia 4–5 Tahun</span>
+        <h3>Kelompok A</h3>
+        <p style="color:var(--ink-soft); font-size:15px;">Fokus pada pengenalan diri, kemandirian dasar, dan kegemaran belajar melalui permainan.</p>
+        <ul>
+          <li>Pengenalan huruf hijaiyah &amp; doa harian</li>
+          <li>Motorik kasar &amp; halus lewat bermain</li>
+          <li>Pengenalan angka, warna, dan bentuk</li>
+          <li>Kebiasaan mandiri: makan, berpakaian, adab</li>
+        </ul>
+      </div>
+      <div class="program-card b">
+        <span class="age">Usia 5–6 Tahun</span>
+        <h3>Kelompok B</h3>
+        <p style="color:var(--ink-soft); font-size:15px;">Persiapan menuju sekolah dasar dengan penguatan literasi, numerasi, dan karakter.</p>
+        <ul>
+          <li>Calistung dasar &amp; hafalan surah pendek</li>
+          <li>Proyek tema &amp; eksplorasi sains sederhana</li>
+          <li>Kerja sama tim &amp; kepemimpinan cilik</li>
+          <li>Kesiapan sosial-emosional masuk SD</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FASILITAS ===== -->
+<section class="section" id="fasilitas">
+  <span class="step-marker" style="top:60px;">3</span>
+  <div class="container">
+    <span class="eyebrow">🏫 Sarana</span>
+    <h2 class="section-title">Fasilitas Sekolah</h2>
+    <p class="section-sub">Ruang belajar dan bermain yang dirancang aman, nyaman, dan merangsang rasa ingin tahu ananda.</p>
+    <div class="fac-grid">
+      <div class="fac-col indoor">
+        <h4>🏠 Di Dalam Kelas</h4>
+        <div class="fac-item"><div class="fac-icon">🧸</div><div><p>Ruang kelas ber-AC</p><span>Nyaman &amp; bersih untuk belajar sepanjang hari</span></div></div>
+        <div class="fac-item"><div class="fac-icon">📖</div><div><p>Sudut baca &amp; perpustakaan mini</p><span>Menumbuhkan minat baca sejak dini</span></div></div>
+        <div class="fac-item"><div class="fac-icon">🧩</div><div><p>Alat peraga edukatif (APE)</p><span>Mendukung belajar melalui eksplorasi</span></div></div>
+        <div class="fac-item"><div class="fac-icon">🕌</div><div><p>Sudut ibadah kelas</p><span>Tempat praktik doa &amp; adab harian</span></div></div>
+      </div>
+      <div class="fac-col outdoor">
+        <h4>🌳 Di Luar Kelas</h4>
+        <div class="fac-item"><div class="fac-icon">🛝</div><div><p>Taman bermain outdoor</p><span>Ayunan, perosotan, dan area motorik kasar</span></div></div>
+        <div class="fac-item"><div class="fac-icon">🌷</div><div><p>Taman edukasi &amp; kebun mini</p><span>Belajar mengenal tanaman dan alam</span></div></div>
+        <div class="fac-item"><div class="fac-icon">🕋</div><div><p>Mushola sekolah</p><span>Praktik salat berjamaah &amp; kegiatan keagamaan</span></div></div>
+        <div class="fac-item"><div class="fac-icon">🚸</div><div><p>Area drop-off &amp; keamanan</p><span>Pengantaran-penjemputan yang aman &amp; terpantau</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KEUNGGULAN ===== -->
+<section class="section" id="keunggulan">
+  <span class="step-marker" style="top:60px;">4</span>
+  <div class="container">
+    <span class="eyebrow">✨ Mengapa Memilih Kami</span>
+    <h2 class="section-title">Keunggulan TK Muhammadiyah</h2>
+    <div class="adv-grid">
+      <div class="adv-card"><div class="adv-icon">🕌</div><h4>Kurikulum Islami Terpadu</h4><p>Nilai akidah &amp; akhlak terintegrasi dalam setiap kegiatan, bukan sekadar mata pelajaran tambahan.</p></div>
+      <div class="adv-card"><div class="adv-icon">👩‍🏫</div><h4>Guru Bersertifikat PAUD</h4><p>Tenaga pendidik berpengalaman dan terlatih dalam metode belajar sambil bermain.</p></div>
+      <div class="adv-card"><div class="adv-icon">🧑‍🤝‍🧑</div><h4>Rasio Guru &amp; Anak Kecil</h4><p>Perhatian personal untuk setiap anak dengan rasio ideal 1 guru : 8 anak.</p></div>
+      <div class="adv-card"><div class="adv-icon">🎨</div><h4>Belajar Berbasis Bermain</h4><p>Metode tematik &amp; proyek yang menyenangkan sesuai tahap tumbuh kembang.</p></div>
+      <div class="adv-card"><div class="adv-icon">🛡️</div><h4>Lingkungan Aman &amp; Terpantau</h4><p>Area sekolah tertutup dengan pengawasan penuh selama jam belajar.</p></div>
+      <div class="adv-card"><div class="adv-icon">🤝</div><h4>Kemitraan dengan Orang Tua</h4><p>Laporan tumbuh kembang rutin &amp; komunikasi terbuka dengan wali murid.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GURU ===== -->
+<section class="section" id="guru">
+  <span class="step-marker" style="top:60px;">5</span>
+  <div class="container">
+    <span class="eyebrow">👩‍🏫 Tenaga Pendidik</span>
+    <h2 class="section-title">Guru &amp; Tenaga Pendidik</h2>
+    <p class="section-sub">Dibimbing oleh tenaga pendidik yang ramah, sabar, dan berpengalaman dalam pendidikan anak usia dini islami.</p>
+    <div class="team-grid">
+      <div class="team-card"><div class="avatar" style="background:var(--sky);">👩‍💼</div><h4>Kepala Sekolah</h4><span>Manajemen &amp; Kurikulum</span></div>
+      <div class="team-card"><div class="avatar" style="background:var(--mint);">👩‍🏫</div><h4>Guru Kelompok A</h4><span>Usia 4–5 Tahun</span></div>
+      <div class="team-card"><div class="avatar" style="background:var(--sun);">👨‍🏫</div><h4>Guru Kelompok B</h4><span>Usia 5–6 Tahun</span></div>
+      <div class="team-card"><div class="avatar" style="background:var(--orange);">🧕</div><h4>Guru Pendamping &amp; BK</h4><span>Bimbingan Tumbuh Kembang</span></div>
+    </div>
+    <div class="team-note">📌 Seluruh tenaga pendidik telah mengikuti pelatihan PAUD dan pembinaan keislaman secara berkala untuk menjaga kualitas pengajaran.</div>
+  </div>
+</section>
+
+</div><!-- /.journey -->
+
+<!-- ===== PENDAFTARAN ===== -->
+<section class="section" id="pendaftaran" style="background:var(--cream-deep); padding-bottom:80px;">
+  <div class="cloud-divider" style="transform:rotate(180deg); margin-bottom:-4px;">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,64 C240,10 480,90 720,50 C960,10 1200,80 1440,40 L1440,90 L0,90 Z" fill="var(--cream-deep)"/></svg>
+  </div>
+  <div class="container">
+    <span class="eyebrow">📝 Bergabunglah</span>
+    <h2 class="section-title">Formulir Pendaftaran Peserta Didik</h2>
+    <p class="section-sub">Isi formulir di bawah ini untuk memulai proses pendaftaran. Tim kami akan menghubungi Bapak/Ibu segera setelah data diterima.</p>
+
+    <div class="reg-wrap">
+      <div class="reg-info">
+        <h3>Informasi Sekolah</h3>
+        <p>Kunjungi atau hubungi kami langsung untuk informasi lebih lanjut seputar pendaftaran.</p>
+        <div class="reg-info-item"><span class="ic">📍</span><div><b>Alamat</b><span>Kelurahan Lamangga, Kecamatan Murhum, Sulawesi Tenggara</span></div></div>
+        <div class="reg-info-item"><span class="ic">📞</span><div><b>Kontak</b><span>0812-3456-789</span></div></div>
+        <div class="reg-info-item"><span class="ic">🕐</span><div><b>Jam Layanan</b><span>Senin – Jumat, 07.30 – 13.00 WITA</span></div></div>
+        <div class="reg-info-item"><span class="ic">🕋</span><div><b>Naungan</b><span>Yayasan Pendidikan Muhammadiyah</span></div></div>
+      </div>
+
+      <form class="reg-form" id="regForm">
+        <div class="form-row">
+          <div class="field">
+            <label for="namaAnak">Nama Lengkap Anak</label>
+            <input type="text" id="namaAnak" placeholder="Contoh: Ahmad Fauzan" required>
+          </div>
+          <div class="field">
+            <label for="namaOrtu">Nama Orang Tua / Wali</label>
+            <input type="text" id="namaOrtu" placeholder="Contoh: Siti Aminah" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="usia">Usia Anak</label>
+            <select id="usia" required>
+              <option value="">Pilih usia</option>
+              <option>4 Tahun</option>
+              <option>5 Tahun</option>
+              <option>6 Tahun</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="kelompok">Kelompok Tujuan</label>
+            <select id="kelompok" required>
+              <option value="">Pilih kelompok</option>
+              <option>Kelompok A (4–5 Tahun)</option>
+              <option>Kelompok B (5–6 Tahun)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="kontak">Nomor Kontak (WhatsApp)</label>
+          <input type="tel" id="kontak" placeholder="0812-3456-789" required>
+        </div>
+        <div class="field">
+          <label for="alamat">Alamat Lengkap</label>
+          <textarea id="alamat" rows="3" placeholder="Contoh: Jl. ..., Kelurahan Lamangga, Kec. Murhum, Sulawesi Tenggara" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">📩 Kirim Formulir Pendaftaran</button>
+        <div class="form-success" id="formSuccess">✅ Terima kasih! Formulir berhasil dikirim. Tim kami akan segera menghubungi Bapak/Ibu.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot-grid">
+    <div>
+      <h4>🕌 TK Muhammadiyah</h4>
+      <p>Belajar, Bermain, dan Tumbuh Bersama — mendampingi tumbuh kembang ananda dengan iman, ilmu, dan keceriaan.</p>
+    </div>
+    <div>
+      <h4>Tautan</h4>
+      <ul>
+        <li><a href="#visi-misi">Visi &amp; Misi</a></li>
+        <li><a href="#program">Program Pembelajaran</a></li>
+        <li><a href="#fasilitas">Fasilitas</a></li>
+        <li><a href="#pendaftaran">Pendaftaran</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Kontak</h4>
+      <p>📍 Kelurahan Lamangga, Kec. Murhum, Sulawesi Tenggara</p>
+      <p>📞 0812-3456-789</p>
+    </div>
+  </div>
+  <div class="foot-bottom container">© 2026 TK Muhammadiyah. Seluruh hak cipta dilindungi.</div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const form = document.getElementById('regForm');
+  const success = document.getElementById('formSuccess');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    success.classList.add('show');
+    form.querySelectorAll('input, select, textarea').forEach(el => el.disabled = true);
+    form.querySelector('button[type="submit"]').style.display = 'none';
+    success.scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+</script>
+
+</body>
+</html>
